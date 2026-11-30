@@ -10,10 +10,27 @@ pub struct UpdateUserCommand {
     #[validate(length(
         min = 3,
         max = 100,
-        message = "The username must be between 3 and 100 characters"
+        message = "Username must be between 3 and 100 characters long"
     ))]
     pub username: String,
+
     pub disabled: bool,
+
+    #[validate(length(
+        min = 3,
+        max = 100,
+        message = "name must be between 3 and 100 characters long"
+    ))]
+    pub name: String,
+
+    #[validate(email(message = "Email address is not valid"))]
+    pub email: String,
+
+    #[validate(url(message = "Website URL is not valid"))]
+    pub website: String,
+
+    #[validate(range(min = 18, max = 100, message = "Age must be between 18 and 100"))]
+    pub age: u8,
 }
 
 pub struct UpdateUserCommandHandler {
@@ -36,6 +53,10 @@ impl UpdateUserCommandHandler {
         let mut user_am = user_model.into_active_model();
         user_am.username = ActiveValue::Set(command.username);
         user_am.disabled = ActiveValue::Set(command.disabled.into());
+        user_am.name = ActiveValue::Set(command.name);
+        user_am.email = ActiveValue::Set(command.email);
+        user_am.website = ActiveValue::Set(command.website);
+        user_am.age = ActiveValue::Set(command.age);
 
         user_repo.update(user_am).await?;
 

@@ -51,6 +51,20 @@ pub struct UserPage {
     pub disabled: bool,
 
     pub created_at: DateTime<Utc>,
+
+    pub creator_id: i32,
+
+    #[schema(example = "idesoft")]
+    pub name: String,
+
+    #[schema(example = "info@idesoft.io")]
+    pub email: String,
+
+    #[schema(example = "https://idesoft.io")]
+    pub website: String,
+
+    #[schema(example = 8)]
+    pub age: u8,
 }
 
 #[derive(Serialize, Deserialize, ToSchema)]
@@ -67,6 +81,20 @@ pub struct UserDetail {
     pub disabled: bool,
 
     pub created_at: DateTime<Utc>,
+
+    pub creator_id: i32,
+
+    #[schema(example = "idesoft")]
+    pub name: String,
+
+    #[schema(example = "info@idesoft.io")]
+    pub email: String,
+
+    #[schema(example = "https://idesoft.io")]
+    pub website: String,
+
+    #[schema(example = 8)]
+    pub age: u8,
 }
 
 #[derive(Deserialize, Debug, ToSchema)]
@@ -80,6 +108,18 @@ pub struct UpdateUserParams {
     /// Flag to enable or disable the user account.
     /// if True, the user will be prevented from logging in.
     pub disabled: bool,
+
+    #[schema(example = "idesoft")]
+    pub name: String,
+
+    #[schema(example = "info@idesoft.io")]
+    pub email: String,
+
+    #[schema(example = "https://idesoft.io")]
+    pub website: String,
+
+    #[schema(example = 8)]
+    pub age: u8,
 }
 
 #[derive(Deserialize, Debug, ToSchema)]
@@ -93,4 +133,16 @@ pub struct PartialUserParams {
     /// Flag to enable or disable the user account.
     /// if True, the user will be prevented from logging in.
     pub disabled: Option<bool>,
+
+    #[schema(example = "idesoft")]
+    pub name: Option<String>,
+
+    #[schema(example = "info@idesoft.io")]
+    pub email: Option<String>,
+
+    #[schema(example = "https://idesoft.io")]
+    pub website: Option<String>,
+
+    #[schema(example = 8)]
+    pub age: Option<u8>,
 }
