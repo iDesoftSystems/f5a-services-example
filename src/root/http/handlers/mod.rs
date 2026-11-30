@@ -4,7 +4,7 @@ use axum::response::IntoResponse;
     get,
     path = "/",
     responses(
-        (status = 200, body=String),
+        (status = 200, body = String, description = "Service identifier"),
     )
 )]
 pub async fn root_handler() -> impl IntoResponse {
