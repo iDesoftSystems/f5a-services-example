@@ -38,6 +38,10 @@ pub async fn partial_update_user(
         user_id,
         username: payload.username,
         disabled: payload.disabled,
+        name: payload.name,
+        email: payload.email,
+        website: payload.website,
+        age: payload.age,
     };
 
     commands::PartialUpdateUserCommandHandler {

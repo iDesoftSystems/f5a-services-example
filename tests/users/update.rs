@@ -34,6 +34,10 @@ async fn it_validate_required_user_fields_to_update() {
     let update_user_params = json!({
         "username": "",
         "disabled": false,
+        "name": "",
+        "email": "",
+        "website": "",
+        "age": 1
     });
 
     let req = Request::put(update_user_url(1))
@@ -48,9 +52,29 @@ async fn it_validate_required_user_fields_to_update() {
     let expected_body = json!({
         "errors": [
             {
+                "code": "range",
+                "field": "age",
+                "reason": "Age must be between 18 and 100"
+            },
+            {
+                "code": "email",
+                "field": "email",
+                "reason": "Email address is not valid"
+            },
+            {
+                "code": "length",
+                "field": "name",
+                "reason": "name must be between 3 and 100 characters long"
+            },
+            {
                 "code": "length",
                 "field": "username",
-                "reason": "The username must be between 3 and 100 characters"
+                "reason": "Username must be between 3 and 100 characters long"
+            },
+            {
+                "code": "url",
+                "field": "website",
+                "reason": "Website URL is not valid"
             }
         ],
         "detail": "Validation failed"
@@ -68,6 +92,10 @@ async fn it_not_accept_unknown_user_id() {
     let update_user_params = json!({
         "username": "idesoftd",
         "disabled": false,
+        "name": "iDesoft",
+        "email": "info@idesoft.io",
+        "website": "https://idesoft.io",
+        "age": 19
     });
 
     let req = Request::put(update_user_url(10))
@@ -94,6 +122,10 @@ async fn it_accept_and_update_user() {
     let update_user_params = json!({
         "username": "idesoftd-mod",
         "disabled": true,
+        "name": "iDesoft",
+        "email": "info@idesoft.io",
+        "website": "https://idesoft.io",
+        "age": 19
     });
 
     let req = Request::put(update_user_url(user_id_to_update))

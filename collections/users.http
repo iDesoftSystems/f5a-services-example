@@ -29,7 +29,11 @@ Content-Type: {{contentType}}
 
 {
     "username": "idesoftbot",
-    "disabled": true
+    "disabled": false,
+    "name": "iDesoft",
+    "email": "hi@idesoft.io",
+    "website": "https://idesoft.io",
+    "age": 18
 }
 
 ### delete user
@@ -41,5 +45,6 @@ PATCH {{baseUrl}}/users/1
 Content-Type: {{contentType}}
 
 {
-    "disabled": false
+    "disabled": false,
+    "website": "https://maedi.group"
 }

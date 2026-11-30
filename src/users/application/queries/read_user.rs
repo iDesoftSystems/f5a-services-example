@@ -23,6 +23,11 @@ impl ReadUserQueryHandler {
             username: user_model.username,
             disabled: user_model.disabled.is_positive(),
             created_at: user_model.created_at.and_utc(),
+            creator_id: user_model.creator_id,
+            name: user_model.name,
+            email: user_model.email,
+            website: user_model.website,
+            age: user_model.age,
         })
     }
 }

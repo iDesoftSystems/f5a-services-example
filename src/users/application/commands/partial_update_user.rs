@@ -7,6 +7,10 @@ pub struct PartialUpdateUserCommand {
     pub user_id: i32,
     pub username: Option<String>,
     pub disabled: Option<bool>,
+    pub name: Option<String>,
+    pub email: Option<String>,
+    pub website: Option<String>,
+    pub age: Option<u8>,
 }
 
 pub struct PartialUpdateUserCommandHandler {
@@ -31,6 +35,20 @@ impl PartialUpdateUserCommandHandler {
 
         if let Some(disabled) = command.disabled {
             user_am.disabled = ActiveValue::Set(disabled.into());
+        }
+
+        if let Some(name) = command.name {
+            user_am.name = ActiveValue::Set(name);
+        }
+
+        if let Some(email) = command.email {
+            user_am.email = ActiveValue::Set(email);
+        }
+        if let Some(website) = command.website {
+            user_am.website = ActiveValue::Set(website);
+        }
+        if let Some(age) = command.age {
+            user_am.age = ActiveValue::Set(age);
         }
 
         user_repo.update(user_am).await?;

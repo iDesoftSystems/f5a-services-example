@@ -26,6 +26,11 @@ impl ReadUsersQueryHandler {
                 username: model.username,
                 disabled: model.disabled.is_positive(),
                 created_at: model.created_at.and_utc(),
+                creator_id: model.creator_id,
+                name: model.name,
+                email: model.email,
+                website: model.website,
+                age: model.age,
             })
             .collect::<Vec<UserPage>>();
 

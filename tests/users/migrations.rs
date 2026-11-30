@@ -15,6 +15,10 @@ pub async fn insert_idesoft_user(
         disabled: ActiveValue::Set(true.into()),
         created_at: ActiveValue::Set(created_at),
         creator_id: ActiveValue::Set(1),
+        name: ActiveValue::Set("iDesoft".into()),
+        email: ActiveValue::Set("info@idesoft.io".into()),
+        website: ActiveValue::Set("https://idesoft.io".into()),
+        age: ActiveValue::Set(18),
     }
     .save(conn)
     .await
@@ -34,6 +38,10 @@ pub async fn insert_blue_bird_user(
         disabled: ActiveValue::Set(false.into()),
         created_at: ActiveValue::Set(created_at),
         creator_id: ActiveValue::Set(1),
+        name: ActiveValue::Set("Blue Bird".into()),
+        email: ActiveValue::Set("bluebird@idesoft.io".into()),
+        website: ActiveValue::Set("https://idesoft.io".into()),
+        age: ActiveValue::Set(19),
     }
     .save(conn)
     .await
@@ -53,6 +61,10 @@ pub async fn insert_chameleon_user(
         disabled: ActiveValue::Set(false.into()),
         created_at: ActiveValue::Set(created_at),
         creator_id: ActiveValue::Set(1),
+        name: ActiveValue::Set("Chameleon".into()),
+        email: ActiveValue::Set("chamaleon@idesoft.io".into()),
+        website: ActiveValue::Set("https://idesoft.io".into()),
+        age: ActiveValue::Set(19),
     }
     .insert(conn)
     .await?;

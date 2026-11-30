@@ -1,3 +1,4 @@
+use argon2::{Argon2, PasswordHasher};
 use sea_orm::ActiveValue;
 use sea_orm::sqlx::types::chrono::Utc;
 use validator::Validate;
@@ -59,14 +60,23 @@ impl CreateUserCommandHandler {
             ));
         }
 
+        let password_hash = Argon2::default()
+            .hash_password(command.password.as_bytes())
+            .map(|hash| hash.to_string())
+            .map_err(|err| ApiError::Unexpected(Box::new(err)))?;
+
         let current_user_id = 1;
         let user_am = schemas::user::ActiveModel {
             id: ActiveValue::NotSet,
             username: ActiveValue::Set(command.username),
-            password: ActiveValue::Set("password".into()),
+            password: ActiveValue::Set(password_hash),
             disabled: ActiveValue::Set(true.into()),
             created_at: ActiveValue::Set(Utc::now().naive_utc()),
             creator_id: ActiveValue::Set(current_user_id),
+            name: ActiveValue::Set(command.name),
+            email: ActiveValue::Set(command.email),
+            website: ActiveValue::Set(command.website),
+            age: ActiveValue::Set(command.age),
         };
 
         let user_model = user_repo.insert(user_am).await?;

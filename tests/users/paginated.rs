@@ -117,7 +117,12 @@ async fn it_reads_paginated_users_with_idiomatic_json() {
             "id": 1,
             "username": "idesoftd",
             "disabled": true,
-            "createdAt": "2026-03-19T10:10:10Z"
+            "createdAt": "2026-03-19T10:10:10Z",
+            "creatorId": 1,
+            "name": "iDesoft",
+            "email": "info@idesoft.io",
+            "website": "https://idesoft.io",
+            "age": 18
         }
     ]);
 
